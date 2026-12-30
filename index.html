@@ -1,0 +1,676 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NANANEKO — Art Commission</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap');
+
+:root {
+  --bg: #fff7fa;
+  --card: #ffffff;
+  --pink: #e9a8bd;
+  --dark-pink: #bd718e;
+  --text: #604c55;
+  --muted: #a58b96;
+  --border: #f2dce5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 25px 15px 50px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Kanit', sans-serif;
+  transition: .3s;
+}
+
+body.dark {
+  --bg: #241d23;
+  --card: #332832;
+  --pink: #c987a1;
+  --dark-pink: #f0b4ca;
+  --text: #f7e8ef;
+  --muted: #c5aab7;
+  --border: #55404c;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  padding: 35px 15px;
+  margin-bottom: 25px;
+}
+
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  letter-spacing: 3px;
+  color: var(--dark-pink);
+  margin: 0;
+}
+
+header p {
+  color: var(--muted);
+  margin: 5px;
+  letter-spacing: 2px;
+}
+
+.decor {
+  color: var(--pink);
+  letter-spacing: 5px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 5px 20px rgba(180,120,145,.06);
+}
+
+.section-title {
+  color: var(--dark-pink);
+  font-size: 19px;
+  margin: 0 0 5px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  margin: 9px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.option:hover {
+  border-color: var(--pink);
+  background: rgba(233,168,189,.08);
+}
+
+.option.selected {
+  border-color: var(--pink);
+  background: rgba(233,168,189,.15);
+}
+
+.option small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.price {
+  color: var(--dark-pink);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--dark-pink);
+  width: 16px;
+  height: 16px;
+}
+
+.character-control {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 18px;
+  padding: 15px;
+  background: var(--bg);
+  border-radius: 12px;
+}
+
+.character-control button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: var(--pink);
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+select {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+}
+
+.feature {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.feature:last-child {
+  border-bottom: none;
+}
+
+.feature-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rules {
+  line-height: 2.1;
+  font-size: 14px;
+}
+
+.summary {
+  background: var(--bg);
+  padding: 20px;
+  border-radius: 14px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 8px 0;
+  font-size: 14px;
+}
+
+.total {
+  border-top: 1px dashed var(--pink);
+  margin-top: 12px;
+  padding-top: 18px;
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--dark-pink);
+}
+
+button.action {
+  border: none;
+  padding: 11px 20px;
+  margin: 5px;
+  border-radius: 25px;
+  background: var(--pink);
+  color: white;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.action:hover {
+  background: var(--dark-pink);
+}
+
+button.secondary {
+  background: transparent;
+  border: 1px solid var(--pink);
+  color: var(--dark-pink);
+}
+
+.receipt {
+  display: none;
+  border: 1px dashed var(--pink);
+  padding: 20px;
+  border-radius: 14px;
+  margin-top: 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media(max-width: 550px) {
+  header h1 {
+    font-size: 32px;
+  }
+  .card {
+    padding: 18px;
+  }
+  .option {
+    font-size: 14px;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+    color: #604c55;
+  }
+  .card, header, footer, .actions {
+    display: none !important;
+  }
+  .receipt {
+    display: block !important;
+    border: 1px solid #e9a8bd;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="decor">୨୧ ─────────────── ୨୧</div>
+  <h1>NANANEKO</h1>
+  <p>ART COMMISSION PRICE CALCULATOR</p>
+  <div class="decor">𓂃 ♡ 𓂃</div>
+  <button class="action secondary" onclick="toggleTheme()">☾ เปลี่ยนธีม</button>
+</header>
+
+<!-- 01 BASE PRICE -->
+<section class="card">
+  <h2 class="section-title">୨୧ 01 — BASE PRICE 🧺</h2>
+  <div class="subtitle">꒰ เลือกขนาดภาพและจำนวนตัวละคร ꒱</div>
+
+  <label class="option">
+    <span>
+      <input type="radio" name="scale" value="bust" checked onchange="update()">
+      ♡ หัว - อก
+      <small>เพิ่มตัวละคร +30 Baht</small>
+    </span>
+    <span class="price">50 Baht</span>
+  </label>
+
+  <label class="option">
+    <span>
+      <input type="radio" name="scale" value="waist" onchange="update()">
+      ♡ หัว - เอว
+      <small>เพิ่มตัวละคร +50 Baht</small>
+    </span>
+    <span class="price">70 Baht</span>
+  </label>
+
+  <label class="option">
+    <span>
+      <input type="radio" name="scale" value="full" onchange="update()">
+      ♡ เต็มตัว
+      <small>เพิ่มตัวละคร +70 Baht</small>
+    </span>
+    <span class="price">100 Baht</span>
+  </label>
+
+  <div class="character-control">
+    <span>จำนวนตัวละคร</span>
+    <button onclick="changeCharacter(-1)">−</button>
+    <strong id="characterCount">1</strong>
+    <button onclick="changeCharacter(1)">+</button>
+  </div>
+</section>
+
+<!-- 02 LINE ART -->
+<section class="card">
+  <h2 class="section-title">୨୧ 02 — LINE ART 🧸</h2>
+  <div class="subtitle">꒰ การเก็บเส้น ꒱</div>
+
+  <label class="option">
+    <span>
+      <input type="radio" name="lineart" value="normal" checked onchange="update()">
+      ♡ เก็บเส้นตามปกติ
+    </span>
+    <span class="price">ราคาปกติ</span>
+  </label>
+
+  <label class="option">
+    <span>
+      <input type="radio" name="lineart" value="none" onchange="update()">
+      ♡ ไม่เก็บเส้น
+    </span>
+    <span class="price">ลด 10 Baht</span>
+  </label>
+</section>
+
+<!-- 03 COLORING -->
+<section class="card">
+  <h2 class="section-title">୨୧ 03 — COLORING 🎀</h2>
+  <div class="subtitle">꒰ เลือกระดับการลงสีเพิ่มเติม คิดราคาต่อตัวละคร ꒱</div>
+
+  <div id="colorOptions">
+    <p><strong>♡ หัว - อก</strong></p>
+    <label class="option">
+      <span><input type="radio" name="color" value="none" checked onchange="update()"> ไม่ลงสีเพิ่มเติม</span>
+      <span class="price">+0 Baht</span>
+    </label>
+    <label class="option">
+      <span><input type="radio" name="color" value="bust-normal" onchange="update()"> สีธรรมดา</span>
+      <span class="price">+30 Baht</span>
+    </label>
+    <label class="option">
+      <span><input type="radio" name="color" value="bust-detail" onchange="update()"> สีละเอียด</span>
+      <span class="price">+50 Baht</span>
+    </label>
+
+    <p><strong>♡ หัว - เอว</strong></p>
+    <label class="option">
+      <span><input type="radio" name="color" value="waist-normal" onchange="update()"> สีธรรมดา</span>
+      <span class="price">+45 Baht</span>
+    </label>
+    <label class="option">
+      <span><input type="radio" name="color" value="waist-detail" onchange="update()"> สีละเอียด</span>
+      <span class="price">+65 Baht</span>
+    </label>
+
+    <p><strong>♡ เต็มตัว</strong></p>
+    <label class="option">
+      <span><input type="radio" name="color" value="full-normal" onchange="update()"> สีธรรมดา</span>
+      <span class="price">+60 Baht</span>
+    </label>
+    <label class="option">
+      <span><input type="radio" name="color" value="full-detail" onchange="update()"> สีละเอียด</span>
+      <span class="price">+80 Baht</span>
+    </label>
+  </div>
+</section>
+
+<!-- 04 ANIMAL FEATURES -->
+<section class="card">
+  <h2 class="section-title">୨୧ 04 — ANIMAL FEATURES 🐾</h2>
+  <div class="subtitle">꒰ เลือกรายละเอียดพิเศษที่ต้องการ ꒱</div>
+
+  <div class="feature">
+    <div class="feature-name">
+      <input type="checkbox" class="feature-check" data-name="หูสัตว์" data-price="10,15,25" onchange="update()">
+      ♡ หูสัตว์ / หูแมว / หูกระต่าย
+    </div>
+    <select onchange="update()">
+      <option value="0">ไม่เลือก</option>
+      <option value="10">ทั่วไป +10</option>
+      <option value="15">ปานกลาง +15</option>
+      <option value="25">ซับซ้อน +25</option>
+    </select>
+  </div>
+
+  <div class="feature">
+    <div class="feature-name">
+      <input type="checkbox" class="feature-check" data-name="หางสัตว์" data-price="10,20,30" onchange="update()">
+      ♡ หางสัตว์ / หางแมว / หางจิ้งจอก
+    </div>
+    <select onchange="update()">
+      <option value="0">ไม่เลือก</option>
+      <option value="10">ทั่วไป +10</option>
+      <option value="20">ปานกลาง +20</option>
+      <option value="30">ซับซ้อน +30</option>
+    </select>
+  </div>
+
+  <div class="feature">
+    <div class="feature-name">
+      <input type="checkbox" class="feature-check" data-name="เขี้ยว / กรงเล็บ" data-price="5,15" onchange="update()">
+      ♡ เขี้ยว / กรงเล็บ
+    </div>
+    <select onchange="update()">
+      <option value="0">ไม่เลือก</option>
+      <option value="5">ทั่วไป +5</option>
+      <option value="15">ซับซ้อน +15</option>
+    </select>
+  </div>
+
+  <div class="feature">
+    <div class="feature-name">
+      <input type="checkbox" class="feature-check" data-name="เขา / หูเอลฟ์" data-price="10,20,30" onchange="update()">
+      ♡ เขา / หูเอลฟ์
+    </div>
+    <select onchange="update()">
+      <option value="0">ไม่เลือก</option>
+      <option value="10">ทั่วไป +10</option>
+      <option value="20">ปานกลาง +20</option>
+      <option value="30">ซับซ้อน +30</option>
+    </select>
+  </div>
+</section>
+
+<!-- 05 ADDITIONAL DETAILS -->
+<section class="card">
+  <h2 class="section-title">୨୧ 05 — ADDITIONAL DETAILS 🍓</h2>
+  <div class="subtitle">꒰ รายละเอียดและเงื่อนไขการคิดราคา ꒱</div>
+
+  <div class="rules">
+    ♡ ราคาคิดตามสเกลและจำนวนตัวละคร<br>
+    ♡ ค่าลงสีคิดเพิ่มต่อตัวละคร<br>
+    ♡ ไม่เก็บเส้นลด 10 บาทจากราคาพื้นฐาน<br>
+    ♡ รายละเอียดพิเศษคิดราคาตามความยาก<br>
+    ♡ แจ้งราคาก่อนเริ่มงานทุกครั้ง
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section class="card">
+  <h2 class="section-title">୨୧ PRICE SUMMARY 🌷</h2>
+  <div class="subtitle">꒰ สรุปราคางานวาด ꒱</div>
+
+  <div class="summary">
+    <div class="summary-row">
+      <span>ราคาพื้นฐาน</span>
+      <strong id="baseTotal">50</strong>
+    </div>
+    <div class="summary-row">
+      <span>ตัวละครเพิ่มเติม</span>
+      <strong id="extraTotal">0</strong>
+    </div>
+    <div class="summary-row">
+      <span>ส่วนลดไม่เก็บเส้น</span>
+      <strong id="discountTotal">0</strong>
+    </div>
+    <div class="summary-row">
+      <span>ค่าลงสี</span>
+      <strong id="colorTotal">0</strong>
+    </div>
+    <div class="summary-row">
+      <span>รายละเอียดพิเศษ</span>
+      <strong id="featureTotal">0</strong>
+    </div>
+    <div class="summary-row total">
+      <span>รวมทั้งหมด</span>
+      <span id="grandTotal">50 Baht</span>
+    </div>
+  </div>
+
+  <div class="actions" style="text-align:center;margin-top:20px">
+    <button class="action" onclick="makeReceipt()">สร้างใบสรุปราคา</button>
+    <button class="action secondary" onclick="resetAll()">เริ่มใหม่</button>
+  </div>
+
+  <div class="receipt" id="receipt">
+    <h2 style="text-align:center;color:#bd718e">NANANEKO</h2>
+    <p style="text-align:center">𓂃 ART COMMISSION RECEIPT 𓂃</p>
+    <hr>
+    <div id="receiptContent"></div>
+    <hr>
+    <h2 id="receiptTotal" style="text-align:center;color:#bd718e"></h2>
+    <p style="text-align:center">Thank you for your support ♡</p>
+  </div>
+
+  <div class="actions" style="text-align:center">
+    <button class="action" onclick="window.print()">พิมพ์ / บันทึก PDF</button>
+  </div>
+</section>
+
+<footer>
+  ୨୧ ───── 𓂃 Thank You ♡ 𓂃 ───── ୨୧<br>
+  NANANEKO ART COMMISSION
+</footer>
+
+</div>
+
+<script>
+let characters = 1;
+
+const prices = {
+  bust: { base: 50, extra: 30 },
+  waist: { base: 70, extra: 50 },
+  full: { base: 100, extra: 70 }
+};
+
+const colorPrices = {
+  none: 0,
+  "bust-normal": 30,
+  "bust-detail": 50,
+  "waist-normal": 45,
+  "waist-detail": 65,
+  "full-normal": 60,
+  "full-detail": 80
+};
+
+function changeCharacter(amount) {
+  characters += amount;
+  if (characters < 1) characters = 1;
+  if (characters > 20) characters = 20;
+
+  document.getElementById("characterCount").textContent = characters;
+  update();
+}
+
+function selected(name) {
+  return document.querySelector('input[name="' + name + '"]:checked').value;
+}
+
+function update() {
+  const scale = selected("scale");
+  const lineart = selected("lineart");
+
+  const base = prices[scale].base;
+  const extra = (characters - 1) * prices[scale].extra;
+  const discount = lineart === "none" ? 10 : 0;
+
+  let colorKey = selected("color");
+  let color = colorPrices[colorKey];
+
+  const colorScale = colorKey.split("-")[0];
+
+  if (colorKey !== "none" && colorScale !== scale) {
+    color = 0;
+  }
+
+  const colorTotal = color * characters;
+
+  let featureTotal = 0;
+  let featureNames = [];
+
+  document.querySelectorAll(".feature").forEach(item => {
+    const checkbox = item.querySelector(".feature-check");
+    const select = item.querySelector("select");
+
+    if (checkbox.checked && Number(select.value) > 0) {
+      featureTotal += Number(select.value);
+      featureNames.push(
+        checkbox.dataset.name + " +" + select.value + " Baht"
+      );
+    }
+  });
+
+  const total = base + extra - discount + colorTotal + featureTotal;
+
+  document.getElementById("baseTotal").textContent = base + " Baht";
+  document.getElementById("extraTotal").textContent = extra + " Baht";
+  document.getElementById("discountTotal").textContent = "-" + discount + " Baht";
+  document.getElementById("colorTotal").textContent = colorTotal + " Baht";
+  document.getElementById("featureTotal").textContent = featureTotal + " Baht";
+  document.getElementById("grandTotal").textContent = total + " Baht";
+
+  document.querySelectorAll('input[name="color"]').forEach(input => {
+    const inputScale = input.value.split("-")[0];
+    input.disabled = input.value !== "none" && inputScale !== scale;
+
+    const label = input.closest(".option");
+    label.style.opacity = input.disabled ? "0.35" : "1";
+  });
+
+  if (colorKey !== "none" && colorScale !== scale) {
+    document.querySelector('input[name="color"][value="none"]').checked = true;
+  }
+
+  window.currentPrice = {
+    scale, characters, base, extra, discount,
+    colorTotal, featureTotal, featureNames, total
+  };
+}
+
+function makeReceipt() {
+  update();
+
+  const p = window.currentPrice;
+
+  const scaleNames = {
+    bust: "หัว - อก",
+    waist: "หัว - เอว",
+    full: "เต็มตัว"
+  };
+
+  const content = `
+    <p>ขนาดภาพ: ${scaleNames[p.scale]}</p>
+    <p>จำนวนตัวละคร: ${p.characters}</p>
+    <p>ราคาพื้นฐาน: ${p.base} Baht</p>
+    <p>ตัวละครเพิ่มเติม: ${p.extra} Baht</p>
+    <p>ส่วนลดไม่เก็บเส้น: -${p.discount} Baht</p>
+    <p>ค่าลงสี: ${p.colorTotal} Baht</p>
+    <p>รายละเอียดพิเศษ: ${p.featureTotal} Baht</p>
+    ${p.featureNames.map(name => `<p>♡ ${name}</p>`).join("")}
+  `;
+
+  document.getElementById("receiptContent").innerHTML = content;
+  document.getElementById("receiptTotal").textContent =
+    "TOTAL: " + p.total + " Baht";
+
+  document.getElementById("receipt").style.display = "block";
+}
+
+function resetAll() {
+  characters = 1;
+  document.getElementById("characterCount").textContent = "1";
+
+  document.querySelector('input[name="scale"][value="bust"]').checked = true;
+  document.querySelector('input[name="lineart"][value="normal"]').checked = true;
+  document.querySelector('input[name="color"][value="none"]').checked = true;
+
+  document.querySelectorAll(".feature-check").forEach(input => {
+    input.checked = false;
+  });
+
+  document.querySelectorAll(".feature select").forEach(select => {
+    select.value = "0";
+  });
+
+  document.getElementById("receipt").style.display = "none";
+
+  update();
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+}
+
+update();
+</script>
+
+</body>
+</html>
